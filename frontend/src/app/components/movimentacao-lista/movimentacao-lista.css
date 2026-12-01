@@ -1,0 +1,37 @@
+.cabecalho { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cabecalho h2 { margin: 0; }
+.cabecalho select { width: auto; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.chip {
+  border: 2px solid;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.limpar { padding: 4px 12px; font-size: 0.85rem; }
+
+.vazio { color: #64748b; text-align: center; padding: 24px 0; }
+
+.lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lista li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-left: 6px solid;
+  border-radius: 8px;
+}
+
+.info { display: flex; flex-direction: column; gap: 4px; }
+.detalhes { display: flex; align-items: center; gap: 8px; color: #64748b; font-size: 0.85rem; }
+.tag { color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+
+.valor { font-weight: 700; white-space: nowrap; }
+
+.botoes { display: flex; gap: 4px; }
+.botoes button { background: #f1f5f9; padding: 6px 8px; }
+.botoes button:hover { background: #e2e8f0; }

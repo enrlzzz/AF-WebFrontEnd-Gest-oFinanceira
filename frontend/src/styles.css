@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Cartão padrão usado pelos componentes */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+.card h2 { margin: 0 0 16px; font-size: 1.15rem; }
+
+input, select, button { font: inherit; }
+
+input, select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+}
+.btn-primario { background: #2563eb; color: #fff; }
+.btn-primario:disabled { background: #94a3b8; cursor: not-allowed; }
+.btn-secundario { background: #e2e8f0; color: #0f172a; }
+
+.receita { color: #16a34a; }
+.despesa { color: #dc2626; }

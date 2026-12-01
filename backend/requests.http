@@ -1,0 +1,30 @@
+### Testes rápidos da API (extensão REST Client do VS Code)
+
+GET http://localhost:3000/api/movimentacoes
+
+###
+POST http://localhost:3000/api/movimentacoes
+Content-Type: application/json
+
+{
+  "descricao": "Salário de novembro",
+  "valor": 2500,
+  "tipo": "receita",
+  "categoria": "Salário",
+  "data": "2025-11-05"
+}
+
+###
+GET http://localhost:3000/api/movimentacoes/resumo
+
+###
+GET http://localhost:3000/api/movimentacoes/por-categoria?tipo=despesa
+
+###
+PUT http://localhost:3000/api/movimentacoes/COLE_O_ID_AQUI
+Content-Type: application/json
+
+{ "valor": 2600 }
+
+###
+DELETE http://localhost:3000/api/movimentacoes/COLE_O_ID_AQUI

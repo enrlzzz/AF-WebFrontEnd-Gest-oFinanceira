@@ -1,0 +1,56 @@
+<section class="card">
+  <div class="cabecalho">
+    <h2>📋 Movimentações</h2>
+    <select [value]="tipo()" (change)="mudarTipo($any($event.target).value)">
+      <option value="">Todas</option>
+      <option value="receita">Só receitas</option>
+      <option value="despesa">Só despesas</option>
+    </select>
+  </div>
+
+  <!-- Filtro por categoria: cada "chip" tem a cor da categoria -->
+  <div class="chips">
+    @for (cat of categorias; track cat) {
+      <button
+        type="button"
+        class="chip"
+        [style.border-color]="corDa(cat)"
+        [style.background]="categoria() === cat ? corDa(cat) : 'transparent'"
+        [style.color]="categoria() === cat ? '#fff' : corDa(cat)"
+        (click)="mudarCategoria(cat)"
+      >
+        {{ cat }}
+      </button>
+    }
+    @if (tipo() || categoria()) {
+      <button type="button" class="btn-secundario limpar" (click)="limparFiltros()">✕ Limpar filtros</button>
+    }
+  </div>
+
+  @if (movimentacoes().length === 0) {
+    <p class="vazio">Nenhuma movimentação encontrada.</p>
+  } @else {
+    <ul class="lista">
+      @for (mov of movimentacoes(); track mov._id) {
+        <li [style.border-left-color]="corDa(mov.categoria)">
+          <div class="info">
+            <strong>{{ mov.descricao }}</strong>
+            <span class="detalhes">
+              <span class="tag" [style.background]="corDa(mov.categoria)">{{ mov.categoria }}</span>
+              {{ mov.data | date: 'dd/MM/yyyy' : 'UTC' }}
+            </span>
+          </div>
+
+          <span class="valor" [class]="mov.tipo">
+            {{ mov.tipo === 'despesa' ? '-' : '+' }} {{ mov.valor | currency: 'BRL' }}
+          </span>
+
+          <div class="botoes">
+            <button type="button" title="Editar" (click)="editar.emit(mov)">✏️</button>
+            <button type="button" title="Excluir" (click)="excluir.emit(mov)">🗑️</button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

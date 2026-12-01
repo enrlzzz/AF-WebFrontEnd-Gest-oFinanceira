@@ -1,0 +1,19 @@
+<section class="card">
+  <div class="cabecalho">
+    <h2>🥧 Por categoria</h2>
+    <div class="alternar">
+      <button type="button" [class.ativo]="tipo() === 'despesa'" (click)="tipoChange.emit('despesa')">Despesas</button>
+      <button type="button" [class.ativo]="tipo() === 'receita'" (click)="tipoChange.emit('receita')">Receitas</button>
+    </div>
+  </div>
+
+  <div class="area" [hidden]="dados().length === 0">
+    <canvas #canvas></canvas>
+  </div>
+
+  @if (dados().length === 0) {
+    <p class="vazio">Sem {{ tipo() === 'despesa' ? 'despesas' : 'receitas' }} cadastradas ainda.</p>
+  } @else {
+    <p class="total">Total: <strong>{{ total() | currency: 'BRL' }}</strong></p>
+  }
+</section>

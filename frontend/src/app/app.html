@@ -1,0 +1,33 @@
+<header class="topo">
+  <h1>💰 Gestor Financeiro Pessoal</h1>
+  <p>Controle suas receitas e despesas por categoria</p>
+</header>
+
+<main class="container">
+  @if (erro()) {
+    <div class="alerta">{{ erro() }}</div>
+  }
+
+  <app-resumo-saldo [resumo]="resumo()" />
+
+  <div class="grade">
+    <app-movimentacao-form
+      [movimentacao]="emEdicao()"
+      (salvar)="salvar($event)"
+      (cancelar)="cancelarEdicao()"
+    />
+
+    <app-grafico-categorias
+      [dados]="dadosGrafico()"
+      [tipo]="tipoGrafico()"
+      (tipoChange)="trocarTipoGrafico($event)"
+    />
+  </div>
+
+  <app-movimentacao-lista
+    [movimentacoes]="movimentacoes()"
+    (editar)="editar($event)"
+    (excluir)="excluir($event)"
+    (filtrar)="filtrar($event)"
+  />
+</main>

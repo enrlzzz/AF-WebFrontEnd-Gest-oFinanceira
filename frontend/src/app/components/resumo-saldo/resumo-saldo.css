@@ -1,0 +1,16 @@
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 700px) {
+  .resumo { grid-template-columns: 1fr; }
+}
+
+.item { display: flex; flex-direction: column; gap: 6px; }
+.rotulo { color: #64748b; font-size: 0.9rem; }
+.item strong { font-size: 1.5rem; }
+
+.saldo { background: #1e3a8a; color: #fff; }
+.saldo .rotulo { color: #c7d2fe; }
+.saldo.negativo { background: #991b1b; }

@@ -1,0 +1,16 @@
+<section class="resumo">
+  <div class="card item">
+    <span class="rotulo">⬆️ Receitas</span>
+    <strong class="receita">{{ resumo().receitas | currency: 'BRL' }}</strong>
+  </div>
+
+  <div class="card item">
+    <span class="rotulo">⬇️ Despesas</span>
+    <strong class="despesa">{{ resumo().despesas | currency: 'BRL' }}</strong>
+  </div>
+
+  <div class="card item saldo" [class.negativo]="resumo().saldo < 0">
+    <span class="rotulo">💼 Saldo</span>
+    <strong>{{ resumo().saldo | currency: 'BRL' }}</strong>
+  </div>
+</section>
